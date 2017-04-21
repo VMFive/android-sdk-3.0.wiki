@@ -1,4 +1,3 @@
-## 導入 SDK
 #### Android Studio
 ----
 
