@@ -1,4 +1,4 @@
-# Basic Integration (Global)
+# Basic Integration
 Covers simple guidance from importing SDK to receiving Ad from ADN
 * [Import SDK](https://github.com/VMFive/android-sdk-3.0/wiki/%23Global-1.-Import-SDK)
 * [Ad format](https://github.com/VMFive/android-sdk-3.0/wiki/%23Global-2.-Ad-Format)
@@ -13,7 +13,7 @@ Apply deeper integration with custom layout or with other components such as AdM
 
 ***
 
-# 基本串接流程 (Chinese)
+# 基本串接流程
 串接SDK -> 串接廣告格式 -> 測試是否拉到廣告
 * [導入SDK](https://github.com/VMFive/android-sdk-3.0/wiki/1.-%E5%B0%8E%E5%85%A5SDK)
 * [串接廣告](https://github.com/VMFive/android-sdk-3.0/wiki/2.-%E5%BB%A3%E5%91%8A%E6%A0%BC%E5%BC%8F)
