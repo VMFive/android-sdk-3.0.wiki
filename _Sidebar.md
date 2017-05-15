@@ -6,7 +6,7 @@ Covers simple guidance from importing SDK to receiving Ad from ADN
 # Advance Integration
 Apply deeper integration with custom layout or with other components such as AdMob, DFP, MoPub
 * [Custom Renderer](https://github.com/VMFive/android-sdk-3.0/wiki/%23Global-3.-Custom-Renderer)
-* [Mediation](https://github.com/VMFive/android-sdk-3.0/wiki/4.-%E8%BC%AA%E6%92%AD(Mediation))
+* [Mediation](https://github.com/VMFive/android-sdk-3.0/wiki/%23Global-4.-Mediation)
 
 # Other Resources
 * [F&Q](https://github.com/VMFive/android-sdk-3.0/wiki/%23Global-5.-F&Q)
