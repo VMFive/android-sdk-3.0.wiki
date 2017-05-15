@@ -22,7 +22,7 @@
         }
 ```
     
-> If you are worry about the auto update mechanism of gradle influence your compile time, remove ```configurations.all```. However, this could affect the time cached dependency to be updated. This SDK will automatically notify you when new SDK version is available. If you fail to get new version of SDK, try ```./gradlew --refresh-dependencies``` to force update.
+> If you don't like the auto update mechanism of gradle which could influence your compile time, remove ```configurations.all```. However, this could affect the time cached dependency to be updated. This SDK will automatically notify you when new SDK version is available. If you fail to get new version of SDK, try ```./gradlew --refresh-dependencies``` to force update.
     
         06-21 18:18:13.568 13385-13419/com.core.vmfiveadnetwork E/CentralManager: Please update ADN SDK to the most updated version!
         06-21 18:18:13.568 13385-13419/com.core.vmfiveadnetwork E/CentralManager: Current SDK version: 3.0.0
