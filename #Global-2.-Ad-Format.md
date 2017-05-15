@@ -1,31 +1,35 @@
 支援廣告格式:
 
-- [2-1 卡片型原生影音廣告](#2-1-卡片型原生影音廣告)
- - [2-2 ListView/RecyclerView 型原生影音廣告](#2-2-listviewrecyclerview-型原生影片廣告)
- - [2-3 影音插頁廣告(Interstitial)](#2-3-影音插頁廣告interstitial)
- - [2-4 獎勵型廣告(Reward)](#2-4-獎勵型廣告reward)
+ - [2-1 Native Video Card](#2-1-native-video-card)
+ - [2-2 Native Ad in ListView and RecyclerView](#2-2-native-ad-in-listView-and-recyclerView)
+ - [2-3 Interstitial](#2-3-interstitial)
+ - [2-4 Reward Video](#2-4-reward-video)
 
-#### 2-1 卡片型原生影音廣告
+## Ad Format
+#### 2-1 Native Video Card
 <p align="center">
 <img src="https://github.com/applauseadn/android-sdk-3.0/blob/master/images/Video_Card.png?raw=true" alt="Video_Card" width="216" height="384">
 </p>
 
 ###### Layout
 ------
-您可以直接套用範例專案中的 [```card_ad_item.xml```](https://github.com/VMFive/android-sdk-3.0/tree/master/VMFiveAdNetwork/app/src/main/res/layout/card_ad_item.xml) ，但是為了使用者體驗以及廣告成效，**強烈建議您根據 app 排版自行設計適合的廣告排版**。
+
+You can apply the sample layout [```card_ad_item.xml```](https://github.com/VMFive/android-sdk-3.0/blob/master/VMFiveAdNetwork/app/src/main/res/layout/card_ad_item.xml) ，but for user experience and ad performance reason，**We strongly suggest arrange the layout to fit in your user interface perfectly**。
 <TODO - Layout example>
 
-文字和圖片等素材使用標準的 ```TextView``` 和 ```ImageView``` 呈現即可，但**用來播放影音廣告的元件請務必使用 ```com.core.adnsdk.VideoPlayer```**。
+For text and image creatives,  ```TextView``` and ```ImageView``` will do，but**you must use ```com.core.adnsdk.VideoPlayer``` for video playbacks**。
 
-另外需要注意的是 -  CTA 文字需要設定 ```Background``` 屬性，**好提高廣告成效並取得更佳的分潤請務必使用**。
-例如我們的範例 App 就在 [```native_video_cta_border.xml```](https://github.com/VMFive/android-sdk-3.0/blob/master/VMFiveAdNetwork/app/src/main/res/drawable/native_video_cta_border.xml) 為 ```CTA Text``` 加上了邊框且指定 ```android:background="@drawable/native_video_cta_border"```。
+Also, you need to set up - ```Background``` property for CTA text，**For better Advertising effect and get more revenue, we suggest set this property**。
+In our sample App ,[```native_video_cta_border.xml```](https://github.com/VMFive/android-sdk-3.0/blob/master/VMFiveAdNetwork/app/src/main/res/drawable/native_video_cta_border.xml) we add border lines for ```CTA Text``` and assign```android:background="@drawable/native_video_cta_border"```。
 
-###### 完整代碼演示
+###### Sample code
 ---
-開始撰寫代碼之前，需要先引入以下的物件，完整的程式碼請參考 [```ExampleCard.java```](https://github.com/VMFive/android-sdk-3.0/tree/master/VMFiveAdNetwork/app/src/main/java/com/core/vmfiveadnetwork/ExampleCard.java)
+Full sample code :[```ExampleCard.java```](https://github.com/VMFive/android-sdk-3.0/blob/master/VMFiveAdNetwork/app/src/main/java/com/core/vmfiveadnetwork/ExampleCard.java)
 
-###### 載入並且展示廣告
+###### Load and show ad
 ---
+
+Import the following objects
 ```java
 import com.core.adnsdk.AdCardType;
 import com.core.adnsdk.AdCardView;
@@ -38,18 +42,18 @@ import com.core.adnsdk.CardViewBinder;
 import com.core.adnsdk.ErrorMessage;
 ```
 
-1. 創建 ```CardViewBinder``` ，透過 ```CardViewBinder``` 指定廣告素材和 UI 元件的關係 <TODO -上下交換順序，然後補充是在 onCreate 裡面加入>
-    * ```public final Builder loadingId(final int loadingId)```：綁定 Loading image 與 UI 元件
-    * ```public final Builder titleId(final int titleId)```：綁定標題文字與 UI 元件
-    * ```public final Builder subTitleId(final int subTitleId)```：綁定副標題文字與 UI 元件
-    * ```public final Builder descriptionId(final int descriptionId)```：綁定描述文字與 UI 元件
-    * ```public final Builder videoPlayerId(final int videoPlayerId)```：綁定影片與 Video Player
-    * ```public final Builder iconImageId(final int iconImageId)```：綁定圖示與 UI 元件
-    * ```public final Builder mainImageId(final int mainImageId)```：綁定圖片與 UI 元件
-    * ```public final Builder callToActionId(final int callToActionId)```：綁定 CTA 文字與 UI 元件
-    * ```public final Builder countDownId(final int countDownId)```：綁定倒數計時與 UI 元件
+1. Create a  ```CardViewBinder``` ，and assign the UI view for each ad creative <TODO -上下交換順序，然後補充是在 onCreate 裡面加入>
+    * ```public final Builder loadingId(final int loadingId)```：Assign the view to render loading image
+    * ```public final Builder titleId(final int titleId)```：Assign the view to render title 
+    * ```public final Builder subTitleId(final int subTitleId)```：Assign the view to render subtitle text
+    * ```public final Builder descriptionId(final int descriptionId)```：Assign the view to render description text
+    * ```public final Builder videoPlayerId(final int videoPlayerId)```：Assign the view to render video player
+    * ```public final Builder iconImageId(final int iconImageId)```：Assign the view to render icon
+    * ```public final Builder mainImageId(final int mainImageId)```：Assign the view to render main image
+    * ```public final Builder callToActionId(final int callToActionId)```：Assign the view to render CTA text
+    * ```public final Builder countDownId(final int countDownId)```：Assign the view to render timer
     
-    範例：
+    Example：
     ```java
     // native video layout builder
     CardViewBinder binder = new CardViewBinder.Builder(R.layout.card_ad_item)
@@ -63,65 +67,65 @@ import com.core.adnsdk.ErrorMessage;
         .build();
     ```
     
-2. 創建 ```CardAdRenderer``` 物件，利用上一步的 ```CardViewBinder```
+2. Create ```CardAdRenderer``` object using a  ```CardViewBinder```
 
     ```java
     // set layout builder to renderer
     CardAdRenderer adRenderer = new CardAdRenderer(binder);
     ```
     
-3. 創建 ```AdCardView``` 物件
+3. Create ```AdCardView``` Object
 
     * ```activity```：Activity context
-    * ```apikey``` : 後台產生的獨特字串,用來請求廣告
-    * ```placement```：按照placement命名規則產生的字串
-    * ```adCardType```: 廣告類型,如AdCardType.CARD_VIDEO
+    * ```apikey``` : A unique string 
+    * ```placement```：A unique string
+    * ```adCardType```: Ad type
     
-    **apikey和placement請務必填入正確的值,否則無法載入廣告**
+    **Please confirm apiKey and placement are correct**
     
-    範例：
+    Example：
     ```java
     final AdCardType adCardType = AdCardType.CARD_VIDEO;
     mAdCardView = new AdCardView(this, "5630c874cef2370b13942b8f", "placement(card_video)", adCardType);
     ```
     
-4. 設定並且實作 ```AdListener```：
+4. Implement ```AdListener```：
 
     ```java
     public interface AdListener {
-        void onAdLoaded(AdObject adObject); // 廣告完成載入
-        void onError(ErrorMessage err); // SDK出現錯誤
-        void onAdClicked(); //廣告被點擊
-        void onAdFinished(); //廣告點擊完成跳轉後
-        void onAdReleased(); //廣告完成卸載並且釋放所有資源
-        boolean onAdWatched(); //影片播放完畢,要自動載入下一檔廣告請回傳true,否則回傳false
-        void onAdImpressed(); //廣告曝光
+        void onAdLoaded(AdObject adObject); // Complete loading Ad
+        void onError(ErrorMessage err); //SDK Error
+        void onAdClicked(); //Ad is clicked
+        void onAdFinished(); //Ad is clicked and  redirected to landing page
+        void onAdReleased(); //Ad Released memory
+        boolean onAdWatched(); //Video end. return true if you want to automatically load the next Ad.
+        void onAdImpressed(); //Impression counted
     }
     ```
-    > 建議使用 AdListenerAdapter, 可以只實作一部份的 event callbacks
+    > We suggest implement AdListenerAdapter. You can implement just the callbacks you need. 
     
-5. 設定測試模式
-    當打開測試模式的時候，SDK 會接受到測試用的廣告。測試廣告並沒有分潤，因此**測試完成後 App 上線前請一定要關閉測試模式。(設成 false )**
+5. Test mode
+   When test mode is on, SDK will always load test campaigns. **After finishing testing, please turn off test mode。(set to false )**
 
     ```java
     mAdCardView.setTestMode(true)
     ```
-6. 設定Render與ViewGroup:
-   	在載入廣告之前,必須先指定Render以及要插入廣告的ViewGroup
+6. Set Render and ViewGroup:
+   	Before loading Ad, you have to assign the ViewGroup where the Ad will be displayed and  
    	```java
    	ViewGroup adLayout = (ViewGroup) findViewById(R.id.example_adlayout);
    	mAdCardView.setViewParent(adLayout);
     mAdCardView.setAdRenderer(adRenderer); 
     ```
-    **如果沒有指定Render,則會使用SDK預設的廣告Layout**
+    **SDK will use default render if no render is assigned**
     
-7. 呼叫 ```loadAd``` 載入廣告
+7. Call ```loadAd``` 
 
     ```java
     mAdCardView.loadAd();
     ```
 
-8. 在 ```LifeCycle``` 的函式中，呼叫對應的 ```AdView``` 的 ```LifeCycle``` 方法避免內存洩漏
+8. In ```LifeCycle``` functions，call ```AdView's```  ```LifeCycle``` functions accordingly to avoid memory leak.
 
     ```java
     @Override
@@ -150,16 +154,17 @@ import com.core.adnsdk.ErrorMessage;
     }
     ```
     
-#### 2-2 ListView/RecyclerView 型原生影片廣告
+#### Native Ad in ListView and RecyclerView 
 <p align="center">
 <img src="https://github.com/applauseadn/android-sdk-3.0/blob/master/images/Video_Native.png?raw=true" alt="Video_Native" width="216" height="384">
 </p>
 
-###### 完整代碼演示
+###### Sample code
 ---
-開始撰寫代碼之前，需要先引入以下的物件，完整的程式碼請參考 [```ExampleListView.java```](https://github.com/VMFive/android-sdk-3.0/tree/master/VMFiveAdNetwork/app/src/main/java/com/core/vmfiveadnetwork/ExampleListView.java), [```ExampleRecyclerView.java```](https://github.com/VMFive/android-sdk-3.0/tree/master/VMFiveAdNetwork/app/src/main/java/com/core/vmfiveadnetwork/ExampleRecyclerView.java), 以下舉 ListView 例子說明
+Full sample code :
+[```ExampleListView.java```](https://github.com/VMFive/android-sdk-3.0/blob/master/VMFiveAdNetwork/app/src/main/java/com/core/vmfiveadnetwork/ExampleListView.java), [```ExampleRecyclerView.java```](https://github.com/VMFive/android-sdk-3.0/blob/master/VMFiveAdNetwork/app/src/main/java/com/core/vmfiveadnetwork/ExampleRecyclerView.java), We will use ListView as an example to demonstrate
 
-###### 載入並且展示廣告
+###### Load and show ad
 ---
 ```java
 import com.core.adnsdk.AdObject;
@@ -171,9 +176,9 @@ import com.core.adnsdk.NativeAdAdapter;
 import com.core.adnsdk.AdPoolListener;
 ```
 
-1. 新增一個 ```CardViewBinder``` 物件，將 ```Layout``` 裡的 UI 元件 id 透過 ```CardViewBinder``` 與綁定廣告素材的關聯與規則
+1. Create ```CardViewBinder``` and ```CardViewBinder```
 
-    範例：
+    Example：
     ```java
     CardViewBinder binder = new CardViewBinder.Builder(R.layout.card_ad_item)
         .loadingId(R.id.native_loading_image)
@@ -185,62 +190,61 @@ import com.core.adnsdk.AdPoolListener;
         .countDownId(R.id.native_count_down)
         .build();
     ```
-2. 建立一個 ```CardAdRenderer```，並且將定義好素材與排版關聯的 ```CardViewBinder``` 傳入
+2. Create ```CardAdRenderer``` using ```CardViewBinder``` 
 
     ```java
     CardAdRenderer adRenderer = new CardAdRenderer(binder);
     ```
     
-3. 建立一個 ```NativeAdAdapter``` 物件
-
-    傳入 ```Activity``` ，要插入原生廣告的 ```ListView``` 和 ```Adapter``` ，以及一個任意的字串。這個字串會在後台顯示作為廣告版位的 TAG；當在很多不同的版位插入廣告的時候，就可以利用版位的 TAG 觀察與分析各個版位的廣告收益。
+3. Create ```NativeAdAdapter``` object
 
     ```java
     public NativeAdAdapter(final Activity activity, final ListView listView, final Adapter originalAdapter, final String placement)
     ```
     * ```activity```：Activity context
-    * ```listView```：要插入原生廣告的 ListView
-    * ```originalAdapter```：要插入原生廣告的 adapter
-    * ```apikey``` : 一個用來請求廣告的獨特字串
-    * ```placement```：依照placement命名規則產生的字串
-    * ```adViewType```：廣告類型,如AdViewType.CARD_VIDEO
+    * ```listView```：The target list view
+    * ```originalAdapter```：The target adapter 
+    * ```apikey``` : A unique string
+    * ```placement```：A unique string
+    * ```adViewType```：Ad type 
     
-    **apikey和placement請務必填入正確的值,否則無法載入廣告**
+    **Please make sure apiKey and placement are correct**
     
-    範例：
+    Example：
     ```java
     final AdViewType adViewType = AdViewType.CARD_VIDEO;
     mNativeAdAdapter = new NativeAdAdapter(this, listView, originalAdapter, "5630c874cef2370b13942b8f", "placement(list)", adViewType);
     ```
 
-4. 設定與實作 ```AdPoolListener```， ```AdPoolListener``` 的事件會多帶一個 ```index``` 參數表示插入廣告的位置
+4. Implement ```AdPoolListener```， ```AdPoolListener``` has an extra parameter ```index``` to indicate the Ad position
 
     ```java
     public interface AdPoolListener {
-        void onAdLoaded(int index, AdObject adObject); // 廣告完成載入
-        void onError(int index, ErrorMessage err); // SDK出現錯誤
-        void onAdClicked(int index); //廣告被點擊
-        void onAdFinished(int index); //廣告點擊完成跳轉後
-        void onAdReleased(int index); //廣告完成卸載並且釋放所有資源
-        boolean onAdWatched(int index); //影片播放完畢,要自動載入下一檔廣告請回傳true
-        void onAdImpressed(int index); //廣告曝光
+        void onAdLoaded(int index, AdObject adObject); // Complete loading Ad
+        void onError(int index, ErrorMessage err); // SDK error
+        void onAdClicked(int index); // Ad is clicked
+        void onAdFinished(int index); //Ad is redirected to landing page
+        void onAdReleased(int index); //All memory released
+        boolean onAdWatched(int index); //Video ended. if you want to load next ad, return true.
+        void onAdImpressed(int index); //Impression counted
     }
     ```
-    > 建議使用 AdPoolListenerAdapter, 可以只實作一部份的 event callbacks
+    > We suggest implement AdPoolListenerAdapter.
 
-5. 設定測試模式
-    當打開測試模式的時候，SDK 會接受到測試用的廣告。測試廣告並沒有分潤，因此**測試完成後 App 上線前請一定要關閉測試模式。(設成 false )**
+5. Test Mode
+
+    When test mode is on, only test campaigns will be loaded. **Turn off test mode after finishing tests **
 
     ```java
     mNativeAdAdapter.setTestMode(true)
     ```
-6. 設定AdRender
-    指定Render,如果沒有指定的話會使用SDK預設的廣告Layout 
+6. Set AdRender
+
     ```java
     mNativeAdAdapter.setAdRenderer(adRenderer, AdViewType.CARD_VIDEO); // for Video type
     ```
 
-7. 在 ```LifeCycle``` 的函式中，呼叫對應的 ```AdView``` 的 ```LifeCycle``` 方法避免內存洩漏
+7. In ```LifeCycle``` functions，call```AdView LifeCycle``` accordingly to avoid memory leak
 
     ```java
     @Override
@@ -269,19 +273,19 @@ import com.core.adnsdk.AdPoolListener;
     }
     ```
 
-#### 2-3 影音插頁廣告(Interstitial)
+#### Interstitial
 <p align="center">
 <img src="https://github.com/VMFive/android-sdk-3.0/blob/master/images/Video_Interstitial.png?raw=true" alt="Video_Interstitial" width="216" height="384">
 </p>
 
-###### 完整代碼演示
+###### Full Sample Code
 ---
-完整的程式碼請參考 [```MainActivity.java Interstitial fragment```](https://github.com/VMFive/android-sdk-3.0/tree/master/VMFiveAdNetwork/app/src/main/java/com/core/vmfiveadnetwork/MainActivity.java#L342)
+Full sample code [```MainActivity.java Interstitial fragment```](https://github.com/VMFive/android-sdk-3.0/blob/master/VMFiveAdNetwork/app/src/main/java/com/core/vmfiveadnetwork/MainActivity.java#L342)
 
-###### 載入並且展示廣告
+###### Load and show ad
 ---
-1. 在開始撰寫程式碼之前,請先在 ```AndroidManifest.xml``` 中宣告插頁廣告的 ```Actitivity ```
-    * 直屏的 ```Activity```：
+1. In ```AndroidManifest.xml```, declare  ```Actitivity ```
+  
   
     ```java
     <activity
@@ -326,7 +330,7 @@ import com.core.adnsdk.AdPoolListener;
     </resources>
     ```
     
-    * 轉橫屏全螢幕播放的 ```Activity```:
+    * Landscape ```Activity```:
   
     ```java
     <activity
@@ -336,14 +340,14 @@ import com.core.adnsdk.AdPoolListener;
         android:hardwareAccelerated="true">
     </activity>
     ```
-2. 創建 ```AdInterstitial``` 物件，需要傳入四個參數: Context,placement字串,apikey字串以及指定廣告類型為
+2. Create ```AdInterstitial```  Object
 
-    ```AdInterstitialType.INTERSTITIAL_VIDEO ```
+  
     
     * ```activity```：Activity context
-    * ```apikey``` : 一個用來請求廣告的獨特字串
-    * ```placement```：依照placement命名規則產生的字串
-    * ```adInterstitialType```：廣告類型,如AdInterstitialType.INTERSTITIAL_VIDEO
+    * ```apikey``` : Unique String
+    * ```placement```：Unique String
+    * ```adInterstitialType```：AdInterstitialType.INTERSTITIAL_VIDEO
       
     ```java
     mAdInterstitial  = new AdInterstitial(this,
@@ -352,34 +356,33 @@ import com.core.adnsdk.AdPoolListener;
                 AdInterstitialType.INTERSTITIAL_VIDEO);
     ```
 
-3. 設定測試模式 - 在測試時請開啟測試模式，**測試完成上線前請務必設定成 false 關閉測試模式以免無法取得分潤.**
+3. Test mode - Turn on test mode when testing.**After finishing tests, turn off test mode**
 
     ```mAdInterstitial.setTestMode(true); ```
 
-4. 實作 ```AdListener()```，各個 ```callback``` 的定義如下：
+4. Implement ```AdListener()```
 
     ```java
     public interface AdListener {
-        void onAdLoaded(AdObject adObject); // 廣告完成載入
-        void onError(ErrorMessage err); // SDK 出現錯誤
-        void onAdClicked(); //廣告被點擊
-        void onAdFinished(); //廣告點擊完成跳轉後
-        void onAdReleased(); //廣告完成卸載並且釋放所有資源
-        boolean onAdWatched(); //影片播放完畢，要自動載入下一檔廣告請回傳 true，否則回傳 false
-        void onAdImpressed(); //廣告曝光
+        void onAdLoaded(AdObject adObject); // Ad loading complete
+        void onError(ErrorMessage err); // SDK error
+        void onAdClicked(); //Ad is clicked
+        void onAdFinished(); //Ad is finished
+        void onAdReleased(); //Ad memory released
+        boolean onAdWatched(); //Video ended. Return true if you want to load next Ad
+        void onAdImpressed(); //Impression counted
     }
     ```
-    > 建議使用 AdListenerAdapter, 可以只實作一部份的 event callbacks
-
-5. 載入廣告，載入完成後 SDK 會呼叫 ```onAdLoaded```
+    > We suggest implement AdListenerAdapter
+5. Call loadAd()
 
     ```mAdInterstitial.loadAd(); ```
     
-6. 確定廣告已經載入完成後(可用 ```onAdLoaded``` 追蹤)後，展示廣告
+6. Call showAd in onAdLoaded callback
 
     ```mAdInterstitial.showAd(); ```
 
-7. 處理插頁廣告的 Life Cycle，釋放資源
+7. Handle interstitial Life Cycle，release memory
 
     ```java
     @Override
@@ -408,20 +411,20 @@ import com.core.adnsdk.AdPoolListener;
     }
     ```
 
-#### 2-4 獎勵型廣告(Reward)
+#### Reward Video 
 <p align="center">
-<img src="https://github.com/VMFive/android-sdk-3.0/blob/master/images/Video_Reward_Front.png?raw=true" alt="Video_Reward" width="216" height="384">
+<img src="https://github.com/applauseadn/android-sdk-3.0/blob/master/images/Video_Reward_Front.png?raw=true" alt="Video_Reward" width="216" height="384">
 <img src="https://github.com/applauseadn/android-sdk-3.0/blob/master/images/Video_Reward_Back.png?raw=true" alt="Video_Reward" width="216" height="384">
 </p>
 
-###### 完整代碼演示
+###### Sample Code
 ---
-完整的程式碼請參考 [```MainActivity.java Reward fragment```](https://github.com/VMFive/android-sdk-3.0/tree/master/VMFiveAdNetwork/app/src/main/java/com/core/vmfiveadnetwork/MainActivity.java#L522)
+Full Sample code [```MainActivity.java Reward fragment```](https://github.com/VMFive/android-sdk-3.0/blob/master/VMFiveAdNetwork/app/src/main/java/com/core/vmfiveadnetwork/MainActivity.java#L522)
 
-###### 載入並且展示廣告
+###### Load and Show Ad
 ---
-1. 在開始撰寫程式碼之前,請先在 ```AndroidManifest.xml``` 中宣告獎勵廣告的 ```Actitivity ```
-    * 橫屏的 ```Activity```：
+1. In```AndroidManifest.xml``` declare ```Actitivity ```
+    * Landscape ```Activity```：
   
     ```java
     <activity
@@ -432,14 +435,14 @@ import com.core.adnsdk.AdPoolListener;
     </activity>
     ```
 
-2. 創建 ```mAdReward``` 物件，需要傳入四個參數: Context, 一個apikey字串 ,一個placement字串以及指定廣告類型為
+2. Create ```mAdReward``` object
 
     **AdRewardType.REWARD_VIDEO**
     
     * ```activity```：Activity context
-    * ```apikey``` : 一個用來請求廣告的獨特字串
-    * ```placement```：依照placement命名規則產生的字串
-    * ```adRewardType```：廣告類型,如AdRewardType.REWARD_VIDEO
+    * ```apikey``` : A unique string
+    * ```placement```：A unique string
+    * ```adRewardType```：AdRewardType.REWARD_VIDEO
     
     ```java
    mAdReward = new AdReward(
@@ -449,42 +452,41 @@ import com.core.adnsdk.AdPoolListener;
                     AdRewardType.REWARD_VIDEO);
     ```
 
-3. 設定測試模式 - 在測試時請開啟測試模式，**測試完成上線前請務必設定成 false 關閉測試模式以免無法取得分潤.**
+3. Test Mode - Turn on when testing，**After finishing testing, please turn off test mode.**
 
     ```mAdReward.setTestMode(true); ```
 
-4. 實作 ```AdListener()```，各個 ```callback``` 的定義如下：
+4. Implement ```AdListener()```
 
-    獎勵型廣告可透過 onAdRewarded, onAdReplayed, onAdClosed callbacks 知道獎勵結果, 被重新播放, 或是關閉
     ```java
     public interface AdRewardListener {
-        void onAdLoaded(AdObject adObject); // 廣告完成載入
-        void onError(ErrorMessage err); // SDK 出現錯誤
-        void onAdClicked(); //廣告被點擊
-        void onAdFinished(); //廣告點擊完成跳轉後
-        void onAdReleased(); //廣告完成卸載並且釋放所有資源
-        boolean onAdWatched(); //影片播放完畢，要自動載入下一檔廣告請回傳 true，否則回傳 false
-        void onAdImpressed(); //廣告曝光
-        String onAdRewarded(AdReward.RewardInfo rewardInfo); //獎勵廣告
-        void onAdReplayed(); //重新播放
-        void onAdClosed(); //廣告被關閉
+        void onAdLoaded(AdObject adObject); // Ad is loaded
+        void onError(ErrorMessage err); // SDK error
+        void onAdClicked(); //Ad is clicked
+        void onAdFinished(); //Ad is redirected to landing page
+        void onAdReleased(); //Memory rleased
+        boolean onAdWatched(); //Video ended. If you want to load next ad, return true.
+        void onAdImpressed(); //Impression counted
+        String onAdRewarded(AdReward.RewardInfo rewardInfo); //Video end, give the reward here.
+        void onAdReplayed(); //Video is replayed
+        void onAdClosed(); //Video is closed
     }
     ```
-    > 建議使用 AdRewardListenerAdapter, 可以只實作一部份的 event callbacks
+    > We suggest implement AdRewardListenerAdapter
 
-5. 載入廣告，載入完成後 SDK 會呼叫 ```onAdLoaded```
+5. Call loadAd()，SDK will call ```onAdLoaded``` when the ad is loaded.
 
     ```mAdReward.loadAd(); ```
     
-6. 確定廣告已經載入完成後(可用 ```onAdLoaded``` 追蹤)後，展示廣告
+6. Call showAd() in onAdLoaded()
 
     ```mAdReward.showAd(); ```
-  廣告播放結束後會利用
+ 
     ```String onAdRewarded(AdReward.RewardInfo rewardInfo)```
-  告知 
-  > 使用者可透過 onAdRewarded callback 回傳值, 回傳給其後端相關的訊息
+  
+  > You can use onAdRewarded to interact with your backend and give rewards.
    
-7. 處理獎勵廣告的 Life Cycle，釋放資源
+7. Handle Life Cycle，and release memory
 
     ```java
     @Override
