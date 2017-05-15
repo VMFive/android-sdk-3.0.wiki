@@ -1,5 +1,4 @@
-  Please note that: Video interstitial supports DFP,AdMob, and Mopub. Native video ad only supports Mopub.
-  Please remember to declare necessary permissions and activities upon integrating these mediations.
+  In terms of mediation, Video interstitial supports DFP,AdMob, and Mopub, while Native video ad only supports Mopub.
 
 #### AdMob
 ----
@@ -81,10 +80,10 @@ Before integrating Mopub, please make sure the Mobup version your are using is c
   
 ## Unity
 
-#### 串接 Reward
+#### Integrate Reward
 ----
   * [Reward](https://github.com/VMFive/android-sdk-3.0/tree/master/VMFiveUnity#串接-reward)
   
-#### 串接 Card
+#### Integrate Card
 ----
   * [Card](https://github.com/VMFive/android-sdk-3.0/blob/master/VMFiveUnity#串接-card)
