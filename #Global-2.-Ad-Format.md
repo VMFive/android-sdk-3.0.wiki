@@ -154,7 +154,7 @@ import com.core.adnsdk.ErrorMessage;
     }
     ```
     
-#### Native Ad in ListView and RecyclerView 
+#### 2-2 Native Ad in ListView and RecyclerView 
 <p align="center">
 <img src="https://github.com/applauseadn/android-sdk-3.0/blob/master/images/Video_Native.png?raw=true" alt="Video_Native" width="216" height="384">
 </p>
@@ -273,7 +273,7 @@ import com.core.adnsdk.AdPoolListener;
     }
     ```
 
-#### Interstitial
+#### 2-3 Interstitial
 <p align="center">
 <img src="https://github.com/VMFive/android-sdk-3.0/blob/master/images/Video_Interstitial.png?raw=true" alt="Video_Interstitial" width="216" height="384">
 </p>
@@ -411,7 +411,7 @@ Full sample code [```MainActivity.java Interstitial fragment```](https://github.
     }
     ```
 
-#### Reward Video 
+#### 2-4 Reward Video 
 <p align="center">
 <img src="https://github.com/applauseadn/android-sdk-3.0/blob/master/images/Video_Reward_Front.png?raw=true" alt="Video_Reward" width="216" height="384">
 <img src="https://github.com/applauseadn/android-sdk-3.0/blob/master/images/Video_Reward_Back.png?raw=true" alt="Video_Reward" width="216" height="384">
