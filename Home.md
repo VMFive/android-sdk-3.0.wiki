@@ -1,7 +1,9 @@
 ## Introduction
 Native Ads do not require fixed layout and sizes. You could always arrange the ad layout that best fit into the user interface. It also **brings more revenue and friendly user experience** then typical banners.
 
-Scroll down to see all the ad formats we provide:
+Besides the place developers pf banners, developers can place ads in more places to create more revenue
+
+**Scroll down to see all the ad formats we provide**:
 
 <p align="center">
 <img src="https://github.com/applauseadn/android-sdk-3.0/blob/master/images/Video_Banner.png?raw=true" alt="Video_Banner" width="216" height="384">
