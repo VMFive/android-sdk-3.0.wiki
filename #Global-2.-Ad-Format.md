@@ -1,7 +1,7 @@
-支援廣告格式:
+Supported Ad format:
 
  - [2-1 Native Video Card](#2-1-native-video-card)
- - [2-2 Native Ad in ListView and RecyclerView](#2-2-native-ad-in-listView-and-recyclerView)
+ - [2-2 Native Ad in ListView and RecyclerView](#2-2-native-ad-in-listview-and-recyclerview)
  - [2-3 Interstitial](#2-3-interstitial)
  - [2-4 Reward Video](#2-4-reward-video)
 
