@@ -1,4 +1,5 @@
-  蓋版影音廣告(Video Interstitial)可支援AdMob,DFP,和Mopub輪播.原生影音廣告(Native Video Ad)目前只支援Mopub輪播. 串接前請記得在 AndroidManifest.xml 宣告權限, 及所需的 activity
+  Please note that: Video interstitial supports DFP,AdMob, and Mopub. Native video ad only supports Mopub.
+  Please remember to declare necessary permissions and activities upon integrating these mediations.
 
 #### AdMob
 ----
@@ -7,23 +8,23 @@
 
 #### DFP
 ----
-  DFP 代碼撰寫方式與 AdMob 相同
+  DFP is used as AdMob
   * [Banner](https://github.com/VMFive/android-sdk-3.0/tree/master/VMFiveAdNetwork/app/src/main/java/com/core/vmfiveadnetwork/AdMobBanner.java)
   * [Interstitial](https://github.com/VMFive/android-sdk-3.0/tree/master/VMFiveAdNetwork/app/src/main/java/com/core/vmfiveadnetwork/AdMobInterstitial.java)
 
 #### MoPub
 ----
-  串接 MoPub 時請先確認 MoPub 版本 以及本SDK之相容性, 同時為了讓 MoPub 與 本SDK 相容, 請串接者務必下載 MoPub SDK source 增加一個介面供第三方 Tracking service 使用, 同時請務必使用 VM5 之 客製化Rendere, 詳述如下：
+Before integrating Mopub, please make sure the Mobup version your are using is compatible with our SDK. Once the version is checked, you may start modifying the source of MoPub SDK to work with our SDK in terms of better tracking capability powered by 3 party, and the custom Renderer from Vm5 should be used.
   
-  1. 相容性
+  1. compatibility
 
-   建議使用 MoPub 4.1.2 以上版本 搭配 本SDK 3.1.3 以上之版本
+   It is recommended to use MoPub SDK v4.12.0 (and above) with our SDK v3.1.3 (and above)
    
-  2. 修改 MoPub SDK 部分 source code
-     * Step1: 下載 ```mopub-android-sdk``` 的 [source module](https://github.com/mopub/mopub-android-sdk/releases/tag/v4.12.0)
-     * Step2: 引入其中的```mopub-sdk```至您的專案
-     * Step3: 進入其中的sub module ```mopub-sdk-base``` 編輯 ```com.mopub.network.TrackingRequest``` 
-     * Step4: 增加以下程式片段 try-catch範圍中的程式碼 (完整檔案見 [TrackingRequest](https://gist.github.com/aaronlee-xyz/a016e89511ec1140c91749d1ecfb02cd))
+  2. add a code snippet to MoPub SDK source code
+     * Step1: download the source of ```mopub-android-sdk``` [source module](https://github.com/mopub/mopub-android-sdk/releases/tag/v4.14.0)
+     * Step2: import ```mopub-sdk``` to your project
+     * Step3: enter the sub module ```mopub-sdk-base``` and modify ```com.mopub.network.TrackingRequest``` 
+     * Step4: add the following code snippet (enclosed by try-catch) to it (for full example, see [TrackingRequest](https://gist.github.com/aaronlee-xyz/a016e89511ec1140c91749d1ecfb02cd))
  
   ```java
   public static void makeTrackingHttpRequest(@Nullable final Iterable<String> urls,
@@ -47,14 +48,12 @@
     }
   }
   ```
-  3. 使用 VM5 客製化 Render 取代 MoPub 原生 Renderer
-  
-  為了使 本SDK 與 MoPub 相容，請改用 VM5MoPubVideoNativeAdRenderer, 同時本 Renderer 提供的外觀較美觀
+  3. use VM5 custom AdRenderer to replace Mopub renderer. This step is necessary to make this SDK works with Mopub to provide better 3rd party tracking. Plus that VM5 custom renderer looks better than the original one.
    
   ```java
      // Set up a renderer for a video native ad.
      videoAdRenderer = new VM5MoPubVideoNativeAdRenderer(
-             new VM5MediaViewBinder.Builder(R.layout.vm5_video_ad_list_item) //使用vm5客製layout
+             new VM5MediaViewBinder.Builder(R.layout.vm5_video_ad_list_item) //use vm5 custom layout
                      .titleId(R.id.native_title)
                      .textId(R.id.native_text)
                      .mediaLayoutId(R.id.native_media_layout)
@@ -66,13 +65,13 @@
      // Register the renderers with the MoPubAdAdapter and then set the adapter on the ListView.
      mAdAdapter.registerAdRenderer(videoAdRenderer);
    ```
-   客製化Renderer所需之素材(layout, drawable)，請至 [VMFiveMoPubAdapter](https://github.com/VMFive/android-sdk-3.0/tree/master/VMFiveMoPubAdapter)下載
+  >The ```res``` that custom renderer need (layout, drawable) can be downloaded from [VMFiveMoPubAdapter](https://github.com/VMFive/android-sdk-3.0/tree/master/VMFiveMoPubAdapter)
 
-  4. Mopub 資料格式
+  4. Mopub data format
   
    > Data: {"test": 1, "apiKey": "5630c874cef2370b13942b8f", "placement": "placement(native_mopub)"}
   
-  5. MopPub 串接方式
+  5. VM5 Adapter for MopPub
 
   * [Banner](https://github.com/VMFive/android-sdk-3.0/blob/master/VMFiveMoPubAdapter/src/VM5Banner.java)
   * [Interstitial](https://github.com/VMFive/android-sdk-3.0/blob/master/VMFiveMoPubAdapter/src/VM5Interstitial.java)
