@@ -33,7 +33,7 @@
 ## import with AAR
 
 1. [Download the latest AAR](https://github.com/VMFive/android-sdk-3.0/releases)
-2. import SDK following the steps of ```new module -> import .JAR/.AAR``` 
+2. import SDK by following the steps of ```new module -> import .JAR/.AAR``` 
 3. make sure ```settings.gradle``` include the SDK, you should see something like this in the file ```include ':adnsdk-release'```
 4. modify build.gradle，to apply dependency with maven，use the local AAR module instead
 ```Java
