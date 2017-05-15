@@ -1,3 +1,12 @@
+## Introduction
+
+Native Ads do not require fixed layout and sizes. Application developers arrange the ad layout that best fit into the user interface.
+
+Native Ads **bring more revenue and friendly user experience** then typical banners.
+
+Besides the place developers pf banners，developers can place ads in more places to **create more revenue**
+
+
 ## 概論
 原生廣告沒有固定的規格大小，需要透過應用程式開發者的巧思將廣告的素材重新設計與編排後融合到使用者介面之中。
 
