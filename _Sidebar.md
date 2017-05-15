@@ -1,5 +1,5 @@
 # Basic Integration
-The simple guide of import SDK -> apply ad format -> test requesting ad
+Covers simple guidance from importing SDK to receiving Ad from ADN
 * [Import SDK](https://github.com/VMFive/android-sdk-3.0/wiki/1.-%E5%B0%8E%E5%85%A5SDK)
 * [Ad format](https://github.com/VMFive/android-sdk-3.0/wiki/2.-%E5%BB%A3%E5%91%8A%E6%A0%BC%E5%BC%8F)
 
