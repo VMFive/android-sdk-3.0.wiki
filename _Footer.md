@@ -1,3 +1,2 @@
-若串接過程有任何問題，請直接與我們聯絡
-
+Feel free to ask if you encounter any problem during integration
 **VMFive**
