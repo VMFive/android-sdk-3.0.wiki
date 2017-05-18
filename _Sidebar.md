@@ -1,7 +1,7 @@
 ## Global Version Wiki
-[English](https://github.com/VMFive/android-sdk-3.0/wiki/%23Global---Home): 
+[English](https://github.com/VMFive/android-sdk-3.0/wiki/%23Global---Home)
 
 ***
 
-## Chinese (中文) wiki
+## Chinese (中文) Wiki
 [Chinese](https://github.com/VMFive/android-sdk-3.0/wiki)
