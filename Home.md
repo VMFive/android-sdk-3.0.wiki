@@ -20,10 +20,17 @@ Besides the place developers pf banners, developers can place ads in more places
 <img src="https://github.com/applauseadn/android-sdk-3.0/blob/master/images/Video_Native.png?raw=true" alt="Video_Native" width="216" height="384">
 </p>
 
-## For more info
-* [Basic Integration](https://github.com/VMFive/android-sdk-3.0/wiki/%23Global-1.-Import-SDK)
+# Basic Integration
+Covers simple guidance from importing SDK to receiving Ad from ADN
+* [Import SDK](https://github.com/VMFive/android-sdk-3.0/wiki/%23Global-1.-Import-SDK)
 * [Ad format](https://github.com/VMFive/android-sdk-3.0/wiki/%23Global-2.-Ad-Format)
+
+# Advance Integration
+Apply deeper integration with custom layout or with other components such as AdMob, DFP, MoPub
 * [Custom Renderer](https://github.com/VMFive/android-sdk-3.0/wiki/%23Global-3.-Custom-Renderer)
 * [Mediation](https://github.com/VMFive/android-sdk-3.0/wiki/%23Global-4.-Mediation)
+
+# Other Resources
 * [F&Q](https://github.com/VMFive/android-sdk-3.0/wiki/%23Global-5.-F&Q)
+
 
