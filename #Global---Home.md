@@ -3,7 +3,7 @@ Native Ads do not require fixed layout and sizes. Application developers arrange
 
 Native Ads **bring more revenue and friendly user experience** then typical banners.
 
-Besides the banners，developers can place ads in more places to **create more revenue**
+Besides the banners, developers can place ads in more places to **create more revenue**
 
 <p align="center">
 <img src="https://github.com/applauseadn/android-sdk-3.0/blob/master/images/Video_Banner.png?raw=true" alt="Video_Banner" width="216" height="384">
