@@ -25,6 +25,7 @@ Android SDK 3.0主要是因應新版廣告投放後台的效能與彈性提升�
 ## 基本串接流程
 串接SDK -> 串接廣告格式 -> 測試是否拉到廣告
 * [導入SDK](https://github.com/VMFive/android-sdk-3.0/wiki/1.-%E5%B0%8E%E5%85%A5SDK)
+* [基本串接介面介紹](https://github.com/VMFive/android-sdk-3.0/wiki/%E5%9F%BA%E6%9C%AC%E4%B8%B2%E6%8E%A5%E4%BB%8B%E9%9D%A2%E4%BB%8B%E7%B4%B9)
 * [串接廣告](https://github.com/VMFive/android-sdk-3.0/wiki/2.-%E5%BB%A3%E5%91%8A%E6%A0%BC%E5%BC%8F)
 
 ## 進階串接
