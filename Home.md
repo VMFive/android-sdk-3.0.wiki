@@ -31,9 +31,9 @@ Android SDK 3.0主要是因應新版廣告投放後台的效能與彈性提升�
 ## 進階串接
 視用戶是否有客製化廣告版面需求，或者有串接聯播網(AdMob, DFP, MoPub)之需求
 * [修改客製化Renderer](https://github.com/VMFive/android-sdk-3.0/wiki/4.-%E5%AE%A2%E8%A3%BD%E5%8C%96Renderer)
-* [串接輪播](https://github.com/VMFive/android-sdk-3.0/wiki/5.-%E5%95%8F%E9%A1%8C%E6%8E%92%E8%A7%A3)
+* [串接輪播](https://github.com/VMFive/android-sdk-3.0/wiki/5.-%E8%BC%AA%E6%92%AD(Mediation))
 
 ## 常見問題
-* [問題排解](https://github.com/VMFive/android-sdk-3.0/wiki/%23Global-6.-F&Q)
+* [問題排解](https://github.com/VMFive/android-sdk-3.0/wiki/6.-%E5%95%8F%E9%A1%8C%E6%8E%92%E8%A7%A3)
 
 
