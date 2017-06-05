@@ -23,14 +23,15 @@ Besides the banners, developers can place ads in more places to **create more re
 ## Basic Integration
 The Basic steps you should follow to build an AdView and integrate it to your own App 
 * [Integrate SDK](https://github.com/VMFive/android-sdk-3.0/wiki/%23Global-1.-Import-SDK)
-* [Ad format](https://github.com/VMFive/android-sdk-3.0/wiki/%23Global-2.-Ad-Format)
+* [Basic Integration Interface](https://github.com/VMFive/android-sdk-3.0/wiki/%23Global-2.-Basic-Integration-Interface)
+* [Ad format](https://github.com/VMFive/android-sdk-3.0/wiki/%23Global-3.-Ad-Format)
 
 ## Advanced Integration
 If you have already finished basic integration and you have further needs in terms of Custom View or Mediation
-* [Custom Renderer](https://github.com/VMFive/android-sdk-3.0/wiki/%23Global-3.-Custom-Renderer)
-* [Mediation](https://github.com/VMFive/android-sdk-3.0/wiki/%23Global-4.-Mediation)
+* [Custom Renderer](https://github.com/VMFive/android-sdk-3.0/wiki/%23Global-4.-Custom-Renderer)
+* [Mediation](https://github.com/VMFive/android-sdk-3.0/wiki/%23Global-5.-Mediation)
 
 ## Other Resources
-* [F&A](https://github.com/VMFive/android-sdk-3.0/wiki/%23Global-5.-F&Q)
+* [F&A](https://github.com/VMFive/android-sdk-3.0/wiki/%23Global-6.-F&Q)
 
 
